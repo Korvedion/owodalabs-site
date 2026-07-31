@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owoda — Know the true value of your money</title>
+  <meta name="description" content="Owoda converts every price into real working time. Built for Africa. 100% private. Works offline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #00A86B;
+      --green-dark:  #007A4D;
+      --green-light: #E6F7F1;
+      --gold:        #D4AF37;
+      --gold-light:  #FDF8E7;
+      --text:        #111827;
+      --text-mid:    #4B5563;
+      --text-muted:  #9CA3AF;
+      --border:      #E5E7EB;
+      --bg:          #FFFFFF;
+      --bg-alt:      #F9FAFB;
+      --radius:      14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Nav ──────────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--green);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 20px; height: 20px; fill: white; }
+
+    .logo-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.5px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    /* ── Language switcher ────────────────────────────────────────────────── */
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .lang-switch a {
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+
+    .lang-switch a:hover { color: var(--green); }
+    .lang-sep { color: var(--border); font-weight: 400; }
+    .lang-active { color: var(--green); }
+
+    /* ── Hamburger ────────────────────────────────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--text-mid);
+      font-size: 24px;
+      line-height: 1;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-hamburger:hover { background: var(--bg-alt); color: var(--green); }
+
+    /* ── Hero ─────────────────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, #0D2B1A 0%, #0F3D24 60%, #1A5C38 100%);
+      color: white;
+      padding: 80px 20px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,168,107,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 520px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold);
+      color: #1A1200;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: var(--radius);
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212, 175, 55, 0.45);
+    }
+
+    .hero-cta svg { width: 22px; height: 22px; }
+
+    .hero-secondary {
+      margin-top: 16px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── Section wrapper ──────────────────────────────────────────────────── */
+    .section {
+      padding: 80px 20px;
+    }
+
+    .section-alt { background: var(--bg-alt); }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-mid);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ── Features ─────────────────────────────────────────────────────────── */
+    .features-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .features-header .section-sub { margin: 0 auto; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--green);
+      box-shadow: 0 4px 24px rgba(0,168,107,0.10);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .feature-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── How it works ─────────────────────────────────────────────────────── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-top: 52px;
+      text-align: center;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ── Pricing comparison ───────────────────────────────────────────────── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 860px;
+      margin: 52px auto 0;
+    }
+
+    .pricing-card {
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1.5px solid var(--border);
+    }
+
+    .pricing-card.free {
+      background: var(--bg);
+    }
+
+    .pricing-card.premium {
+      background: #0D2B1A;
+      border-color: var(--green);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.premium::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+    }
+
+    .pricing-plan-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+    .pricing-card.free  .pricing-plan-label { color: var(--text-muted); }
+    .pricing-card.premium .pricing-plan-label { color: var(--green); }
+
+    .pricing-plan-name {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .pricing-card.free  .pricing-plan-name { color: var(--text); }
+    .pricing-card.premium .pricing-plan-name { color: #FFFFFF; }
+
+    .pricing-plan-price {
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+    .pricing-card.free  .pricing-plan-price { color: var(--text-muted); }
+    .pricing-card.premium .pricing-plan-price { color: rgba(255,255,255,0.55); }
+
+    .pricing-plan-price strong {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .pricing-card.premium .pricing-plan-price strong { color: var(--gold); }
+
+    .pricing-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pricing-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .pricing-card.free  .pricing-list li { color: var(--text-mid); }
+    .pricing-card.premium .pricing-list li { color: rgba(255,255,255,0.80); }
+
+    .pricing-list li .pi {
+      flex-shrink: 0;
+      width: 18px;
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    .pricing-list li.yes .pi { color: var(--green); }
+    .pricing-list li.no  .pi { color: var(--text-muted); }
+    .pricing-list li.no { opacity: 0.65; }
+    .pricing-list li.bonus .pi { font-size: 14px; }
+    .pricing-list li.bonus { color: var(--gold) !important; font-weight: 600; }
+
+    .pricing-cta {
+      display: block;
+      margin-top: 28px;
+      text-align: center;
+      background: var(--green);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .pricing-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    @media (max-width: 640px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+    }
+
+    /* ── Quote strip ──────────────────────────────────────────────────────── */
+    .quote-strip {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 48px 20px;
+    }
+
+    .quote-strip blockquote {
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 700;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .quote-strip cite {
+      display: block;
+      margin-top: 14px;
+      font-size: 13px;
+      font-style: normal;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── Contact ──────────────────────────────────────────────────────────── */
+    .contact-card {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-card .section-title { margin-bottom: 12px; }
+    .contact-card .section-sub { margin: 0 auto 32px; }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .contact-link:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ── Footer ───────────────────────────────────────────────────────────── */
+    footer {
+      background: #0D1F14;
+      color: rgba(255,255,255,0.5);
+      padding: 32px 20px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── Mobile ───────────────────────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .nav-hamburger { display: flex; align-items: center; justify-content: center; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 4px 0 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+        z-index: 101;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links li { list-style: none; }
+
+      .nav-links li a {
+        display: block;
+        padding: 14px 24px;
+        font-size: 15px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-mid);
+      }
+      .nav-links li:last-child a { border-bottom: none; }
+      .nav-links li a:hover { background: var(--bg-alt); color: var(--green); }
+
+      .hero { padding: 60px 20px 72px; }
+      .section { padding: 56px 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .diff-cell { font-size: 12px; padding: 10px 12px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+    }
+
+    /* ── Mobile étendu : parcours + actes (couvre iPhone landscape) ───────── */
+    @media (max-width: 768px) {
+      .journey-steps {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .journey-step {
+        flex: none;
+        width: 100%;
+      }
+      .journey-arrow {
+        transform: rotate(90deg);
+        padding: 4px 0;
+        align-self: center;
+      }
+    }
+
+    /* ── Hero — édito additions ───────────────────────────────────────────── */
+    .hero-edit-tagline {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .hero-journey {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 4px;
+      margin: 24px auto 40px;
+      max-width: 580px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.52);
+    }
+    .hero-journey-step { white-space: nowrap; }
+    .hero-journey-arrow { color: var(--gold); opacity: 0.6; font-size: 11px; padding: 0 2px; }
+
+    .hero-fundament {
+      margin: 16px auto 0;
+      font-size: 14px;
+      font-style: italic;
+      color: rgba(255,255,255,0.48);
+      max-width: 440px;
+      line-height: 1.65;
+    }
+
+    /* ── Différenciation ──────────────────────────────────────────────────── */
+    .diff-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 680px;
+      margin: 44px auto 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .diff-head {
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .diff-head.others { background: #F3F4F6; color: var(--text-muted); }
+    .diff-head.owoda  { background: var(--green); color: white; }
+
+    .diff-cell {
+      padding: 13px 20px;
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    .diff-cell.others {
+      background: #FAFAFA;
+      color: var(--text-muted);
+    }
+    .diff-cell.owoda {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .diff-key {
+      max-width: 620px;
+      margin: 40px auto 0;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .diff-key em { color: var(--green); font-style: normal; }
+
+    /* ── Parcours en 3 étapes ─────────────────────────────────────────────── */
+    .journey-steps {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin-top: 56px;
+    }
+
+    .journey-step {
+      flex: 1;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .journey-step.s0 {
+      background: var(--green);
+      position: relative;
+    }
+    .journey-step.s0::before {
+      content: '⭐ Owoda';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #1A1200;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+    .journey-step.s1,
+    .journey-step.s2 {
+      background: var(--bg-alt);
+      border: 1.5px solid var(--border);
+    }
+
+    .journey-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      font-size: 22px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .journey-step-num {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+    .s0 .journey-step-num { color: rgba(255,255,255,0.60); }
+    .s1 .journey-step-num,
+    .s2 .journey-step-num { color: var(--text-muted); }
+
+    .journey-step-app {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+    .s0 .journey-step-app { color: rgba(255,255,255,0.85); }
+    .s1 .journey-step-app,
+    .s2 .journey-step-app { color: var(--text-mid); }
+
+    .journey-step-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .s0 .journey-step-title { color: white; }
+    .s1 .journey-step-title,
+    .s2 .journey-step-title { color: var(--text); }
+
+    .journey-step-desc {
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .s0 .journey-step-desc { color: rgba(255,255,255,0.75); }
+    .s1 .journey-step-desc,
+    .s2 .journey-step-desc { color: var(--text-mid); }
+
+    /* ── 3 Actes narratifs ────────────────────────────────────────────────── */
+    .actes-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 48px;
+    }
+    @media (min-width: 768px) {
+      .actes-container {
+        flex-direction: row;
+      }
+      .actes-container .act-card {
+        flex: 1;
+      }
+    }
+
+    .act-card {
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+    .act-card.a1 { background: var(--green-light); border: 1.5px solid rgba(0,168,107,0.20); }
+    .act-card.a2 { background: var(--gold-light);  border: 1.5px solid rgba(212,175,55,0.25); }
+    .act-card.a3 { background: var(--bg-alt);      border: 1.5px solid var(--border); }
+
+    .act-num {
+      width: 42px; height: 42px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 900;
+      margin-bottom: 18px;
+    }
+    .a1 .act-num { background: var(--green); color: white; }
+    .a2 .act-num { background: var(--gold);  color: #1A1200; }
+    .a3 .act-num { background: #374151;      color: white; }
+
+    .act-label {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+    .a1 .act-label { color: var(--green); }
+    .a2 .act-label { color: #9E7C00; }
+    .a3 .act-label { color: var(--text-muted); }
+
+    .act-title {
+      font-size: 17px; font-weight: 800;
+      margin-bottom: 10px; line-height: 1.3; color: var(--text);
+    }
+
+    .act-desc {
+      font-size: 14px; color: var(--text-mid); line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index-en.html" class="logo" aria-label="Owoda Labs — home">
+        <div class="logo-mark">
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="8" stroke="white" stroke-width="2" fill="none"/>
+            <circle cx="10" cy="10" r="3" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-name">Owoda Labs</div>
+          <div class="logo-sub">owodalabs.com</div>
+        </div>
+      </a>
+      <div class="nav-right">
+        <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+          ☰
+        </button>
+        <ul class="nav-links" id="nav-menu" role="list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="guide-en.html" style="color:var(--gold);font-weight:700;">📘 Practical Guide</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch">
+          <a href="index.html">FR</a>
+          <span class="lang-sep">|</span>
+          <span class="lang-active">EN</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-badge">📱 Mobile app · Built for Africa</div>
+    <span class="hero-edit-tagline">The foundation of your financial education</span>
+    <h1>Know the true value<br /><span>of your money</span></h1>
+    <p>
+      Owoda doesn't say no. It shows you what every purchase really costs
+      in hours of your life.<br />
+      Because 50,000 CFA isn't just a number — it's nearly 7 days of your life (about a week's work on a typical local salary).
+    </p>
+    <div class="hero-journey">
+      <span class="hero-journey-step">Gain awareness</span>
+      <span class="hero-journey-arrow">→</span>
+      <span class="hero-journey-step">Apply the guide</span>
+      <span class="hero-journey-arrow">→</span>
+      <span class="hero-journey-step">Take back control</span>
+      <span class="hero-journey-arrow">→</span>
+      <span class="hero-journey-step">Decide freely</span>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.owodalabs.owoda"
+       class="hero-cta"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Download Owoda on Google Play">
+      📥 Download Owoda for free
+    </a>
+    <p class="hero-secondary" style="color:#D4AF37; margin-top:10px;">7-day free trial, then 2,990 CFA/year · €4.99/year · $4.99/year. Cancel anytime.</p>
+    <p class="hero-secondary">Coming soon on the App Store</p>
+  </section>
+
+  <!-- ── Différenciation ─────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-inner" style="text-align:center;">
+      <div class="section-label">Positioning</div>
+      <h2 class="section-title">Owoda isn't a budgeting app</h2>
+      <p class="section-sub" style="margin:0 auto;">
+        Other apps make you feel guilty. Owoda sheds light.
+      </p>
+
+      <div class="diff-table" role="table" aria-label="Owoda vs other apps comparison">
+        <div class="diff-head others" role="columnheader">Other apps</div>
+        <div class="diff-head owoda"  role="columnheader">Owoda</div>
+
+        <div class="diff-cell others" role="cell">Budget, restrict</div>
+        <div class="diff-cell owoda"  role="cell">Gain awareness</div>
+
+        <div class="diff-cell others" role="cell">Guilt</div>
+        <div class="diff-cell owoda"  role="cell">Freedom</div>
+
+        <div class="diff-cell others" role="cell">"You spend too much"</div>
+        <div class="diff-cell owoda"  role="cell">"Here's what it costs you"</div>
+
+        <div class="diff-cell others" role="cell">After the purchase</div>
+        <div class="diff-cell owoda"  role="cell">Before the purchase</div>
+
+        <div class="diff-cell others" role="cell">Western</div>
+        <div class="diff-cell owoda"  role="cell">Africa + Diaspora</div>
+      </div>
+
+      <p class="diff-key">
+        Other apps tell you <strong>NO</strong>.<br />
+        Owoda gives you the means to say <em>YES</em> — to the right things.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Features ────────────────────────────────────────────────────────── -->
+  <section class="section section-alt" id="features">
+    <div class="section-inner">
+      <div class="features-header">
+        <div class="section-label">The promise</div>
+        <h2 class="section-title">Three acts. A different financial life.</h2>
+        <p class="section-sub">
+          Owoda is more than a calculator. It's the start of a journey toward
+          real financial freedom — built for Africa, useful everywhere.
+        </p>
+      </div>
+
+      <div class="actes-container">
+
+        <!-- Act 1 -->
+        <div class="act-card a1">
+          <div class="act-num">I</div>
+          <div class="act-label">Act 1 — The awakening</div>
+          <div class="act-title">You didn't know where your money was going. Now you see.</div>
+          <p class="act-desc">
+            Owoda converts every price into real working time. That smartphone
+            at 450,000 CFA? Nearly 3 months. That dinner at 1,500 CFA? About
+            an hour and a half. Once you see it, you can't unsee it.
+          </p>
+        </div>
+
+        <!-- Act 2 -->
+        <div class="act-card a2">
+          <div class="act-num">II</div>
+          <div class="act-label">Act 2 — The transformation</div>
+          <div class="act-title">7 lessons. New habits. A new relationship with money.</div>
+          <p class="act-desc">
+            The Owoda Practical Guide (in French) anchors the financial behaviours
+            that change everything. Stop impulse buying. Free up money.
+            Included with your Premium subscription.
+          </p>
+        </div>
+
+        <!-- Act 3 -->
+        <div class="act-card a3">
+          <div class="act-num">III</div>
+          <div class="act-label">Act 3 — Freedom</div>
+          <div class="act-title">You have money. You invest in yourself. You decide without stress.</div>
+          <p class="act-desc">
+            With discipline in place and money available, you move on to
+            structured savings and investment.
+            You spend freely — because you choose to.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Parcours en 3 étapes ────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-inner">
+      <div style="text-align:center;">
+        <div class="section-label">The vision</div>
+        <h2 class="section-title">A 3-step journey</h2>
+        <p class="section-sub" style="margin:0 auto;">
+          Owoda is step zero. The foundation everything else is built on.
+        </p>
+      </div>
+
+      <div class="journey-steps" role="list">
+
+        <div class="journey-step s0" role="listitem">
+          <div class="journey-step-num">Step 0</div>
+          <div class="journey-step-app">Owoda</div>
+          <div class="journey-step-title">Gain awareness</div>
+          <p class="journey-step-desc">
+            Understand what your spending really costs in real working time.
+            Grounding yourself in reality.
+          </p>
+        </div>
+
+        <div class="journey-arrow" aria-hidden="true">→</div>
+
+        <div class="journey-step s1" role="listitem">
+          <div class="journey-step-num">Step 1</div>
+          <div class="journey-step-app">The Owoda Guide</div>
+          <div class="journey-step-title">Build new habits</div>
+          <p class="journey-step-desc">
+            Stop impulse buying. Free up money.
+            Build lasting financial discipline.
+          </p>
+        </div>
+
+        <div class="journey-arrow" aria-hidden="true">→</div>
+
+        <div class="journey-step s2" role="listitem">
+          <div class="journey-step-num">Step 2</div>
+          <div class="journey-step-app">Savings &amp; Investment</div>
+          <div class="journey-step-title">Decide freely</div>
+          <p class="journey-step-desc">
+            With money available and discipline in place,
+            move on to structured savings and investment.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How it works ─────────────────────────────────────────────────────── -->
+  <section class="section" id="how">
+    <div class="section-inner">
+      <div style="text-align:center;">
+        <div class="section-label">Simple and fast</div>
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub" style="margin:0 auto;">
+          Three steps that will change the way you see every price, forever.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div>
+          <div class="step-number">1</div>
+          <div class="step-title">Enter your salary</div>
+          <p class="step-desc">
+            Gross or net, monthly, weekly or hourly. Owoda calculates your
+            real hourly rate, accounting for holidays and commute time.
+          </p>
+        </div>
+        <div>
+          <div class="step-number">2</div>
+          <div class="step-title">Enter a price</div>
+          <p class="step-desc">
+            Type any amount — rent, a phone, a meal.
+            Owoda instantly converts it into your currency, even from a
+            foreign currency.
+          </p>
+        </div>
+        <div>
+          <div class="step-number">3</div>
+          <div class="step-title">See the truth</div>
+          <p class="step-desc">
+            That smartphone at 450,000 CFA costs nearly 3 months of work.
+            That rent at 75,000 CFA, 10 days. That meal at 1,500 CFA,
+            about an hour and a half. Decide with full knowledge.
+          </p>
+        </div>
+      </div>
+      <p style="margin-top:20px;text-align:center;font-size:11px;color:var(--text-muted);">Examples calculated for a salary of 150,000 CFA/month.</p>
+    </div>
+  </section>
+
+  <!-- ── Pricing comparison ─────────────────────────────────────────────── -->
+  <section class="section section-alt" id="pricing">
+    <div class="section-inner">
+      <div style="text-align:center;">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Free or Premium?</h2>
+        <p class="section-sub" style="margin:0 auto;">
+          Owoda is free forever. Premium unlocks advanced tools
+          and includes the Practical Guide.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <!-- Free -->
+        <div class="pricing-card free">
+          <div class="pricing-plan-label">Free</div>
+          <div class="pricing-plan-name">Owoda Free</div>
+          <div class="pricing-plan-price">Forever · <strong>0 CFA</strong></div>
+          <ul class="pricing-list">
+            <li class="yes"><span class="pi">✓</span> Instant price → time calculator</li>
+            <li class="yes"><span class="pi">✓</span> 7 conversions in history</li>
+            <li class="yes"><span class="pi">✓</span> All African currencies</li>
+            <li class="yes"><span class="pi">✓</span> Works offline</li>
+            <li class="no"><span class="pi">✗</span> History limited to 7 entries</li>
+            <li class="no"><span class="pi">✗</span> No home screen widget</li>
+            <li class="no"><span class="pi">✗</span> No analytics dashboard</li>
+          </ul>
+        </div>
+
+        <!-- Premium -->
+        <div class="pricing-card premium">
+          <div class="pricing-plan-label">Premium</div>
+          <div class="pricing-plan-name">Owoda Premium</div>
+          <div class="pricing-plan-price">Annual · <strong>2,990 CFA/year</strong> · €4.99/year · $4.99/year</div>
+          <ul class="pricing-list">
+            <li class="yes"><span class="pi">✓</span> Everything in Free, without limits</li>
+            <li class="yes"><span class="pi">✓</span> Unlimited history</li>
+            <li class="yes"><span class="pi">✓</span> Home screen widget</li>
+            <li class="yes"><span class="pi">✓</span> Analytics dashboard</li>
+            <li class="yes"><span class="pi">✓</span> CSV export</li>
+            <li class="yes"><span class="pi">✓</span> Multiple profiles</li>
+            <li class="bonus"><span class="pi">🎁</span> Full Practical Guide (in French, 17 pages) included</li>
+          </ul>
+          <a href="https://play.google.com/store/apps/details?id=com.owodalabs.owoda"
+             class="pricing-cta"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Try Premium free for 7 days">
+            Start 7-day free trial →
+          </a>
+          <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.45);line-height:1.65;text-align:center;">
+            7-day free trial, then automatic renewal.<br />
+            The app is free to use.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quote ────────────────────────────────────────────────────────────── -->
+  <div class="quote-strip">
+    <blockquote>
+      "Time is the only universal currency.<br />
+      Owoda reminds you of that with every purchase."
+    </blockquote>
+    <cite>— Owoda Labs</cite>
+  </div>
+
+  <!-- ── Contact ──────────────────────────────────────────────────────────── -->
+  <section class="section" id="contact">
+    <div class="section-inner">
+      <div class="contact-card">
+        <h2 class="section-title">Got a question?</h2>
+        <p class="section-sub">
+          For any feedback, suggestion or partnership, send us an email.
+        </p>
+        <a href="mailto:hello@owodalabs.com" class="contact-link">
+          ✉️&nbsp; hello@owodalabs.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Owoda Labs</span>
+      <ul class="footer-links">
+        <li><a href="privacy-en.html">Privacy Policy</a></li>
+        <li><a href="terms-en.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn   = document.querySelector('.nav-hamburger');
+      var menu  = document.getElementById('nav-menu');
+
+      function closeMenu() {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '☰';
+      }
+
+      btn.addEventListener('click', function () {
+        var isOpen = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.textContent = isOpen ? '✕' : '☰';
+      });
+
+      // Close on any nav link tap
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Close on outside tap
+      document.addEventListener('click', function (e) {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

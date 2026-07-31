@@ -125,6 +125,31 @@
     }
     .nav-hamburger:hover { background: var(--bg-alt); color: var(--green); }
 
+    /* ── Language switcher ────────────────────────────────────────────────── */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .lang-switch a {
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+
+    .lang-switch a:hover { color: var(--green); }
+    .lang-sep { color: var(--border); font-weight: 400; }
+    .lang-active { color: var(--green); }
+
     /* ── Hero ─────────────────────────────────────────────────────────────── */
     .hero {
       background: linear-gradient(160deg, #0D2B1A 0%, #0F3D24 60%, #1A5C38 100%);
@@ -829,16 +854,23 @@
           <div class="logo-sub">owodalabs.com</div>
         </div>
       </a>
-      <button class="nav-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
-        ☰
-      </button>
-      <ul class="nav-links" id="nav-menu" role="list">
-        <li><a href="#features">Fonctionnalités</a></li>
-        <li><a href="#how">Comment ça marche</a></li>
-        <li><a href="#pricing">Tarifs</a></li>
-        <li><a href="guide.html" style="color:var(--gold);font-weight:700;">📘 Guide Pratique</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <div class="nav-right">
+        <button class="nav-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+          ☰
+        </button>
+        <ul class="nav-links" id="nav-menu" role="list">
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#how">Comment ça marche</a></li>
+          <li><a href="#pricing">Tarifs</a></li>
+          <li><a href="guide.html" style="color:var(--gold);font-weight:700;">📘 Guide Pratique</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch">
+          <span class="lang-active">FR</span>
+          <span class="lang-sep">|</span>
+          <a href="index-en.html">EN</a>
+        </div>
+      </div>
     </div>
   </nav>
 
