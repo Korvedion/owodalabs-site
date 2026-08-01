@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owoda Practical Guide — Take back control of your money</title>
+  <meta name="description" content="17 pages · 7 chapters · Practical exercises. The guide that changes your relationship with money. Written in French. Included with Owoda Premium." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #00A86B;
+      --green-dark:  #007A4D;
+      --green-light: #E6F7F1;
+      --gold:        #D4AF37;
+      --gold-dark:   #9E7C00;
+      --gold-light:  #FDF8E7;
+      --text:        #111827;
+      --text-mid:    #4B5563;
+      --text-muted:  #9CA3AF;
+      --border:      #E5E7EB;
+      --bg:          #FFFFFF;
+      --bg-alt:      #F9FAFB;
+      --radius:      14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Nav ──────────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--green);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 20px; height: 20px; fill: white; }
+
+    .logo-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.5px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    /* ── Hamburger ────────────────────────────────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--text-mid);
+      font-size: 24px;
+      line-height: 1;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-hamburger:hover { background: var(--bg-alt); color: var(--green); }
+
+    /* ── Language switcher ────────────────────────────────────────────────── */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .lang-switch a {
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+
+    .lang-switch a:hover { color: var(--green); }
+    .lang-sep { color: var(--border); font-weight: 400; }
+    .lang-active { color: var(--green); }
+
+    .nav-links a.active {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* ── Hero ─────────────────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, #0D2B1A 0%, #0F3D24 60%, #1A5C38 100%);
+      color: white;
+      padding: 80px 20px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,168,107,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Floating book silhouette decoration */
+    .hero::after {
+      content: '📘';
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%) rotate(8deg);
+      font-size: 120px;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.40);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 54px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      max-width: 740px;
+      margin: 0 auto 22px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 520px;
+      margin: 0 auto 16px;
+      line-height: 1.7;
+    }
+
+    .hero-offer {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(212,175,55,0.22) 0%, rgba(212,175,55,0.10) 100%);
+      border: 1px solid rgba(212,175,55,0.45);
+      color: rgba(255,255,255,0.95);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 999px;
+      margin-bottom: 44px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-offer strong { color: var(--gold); }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 18px 40px;
+      border-radius: var(--radius);
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      box-shadow: 0 6px 28px rgba(0, 168, 107, 0.45);
+      letter-spacing: 0.2px;
+    }
+
+    .hero-cta:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(0, 168, 107, 0.55);
+    }
+
+    .hero-secondary {
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.3px;
+    }
+
+    .hero-pricing {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-pricing-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.35);
+    }
+    .hero-pricing-amounts {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+    .hero-pricing-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.2px;
+    }
+
+    /* ── Section wrapper ──────────────────────────────────────────────────── */
+    .section { padding: 80px 20px; }
+    .section-alt { background: var(--bg-alt); }
+
+    .section-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ── Chapter list ─────────────────────────────────────────────────────── */
+    .chapters-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .chapters-header .section-sub { margin: 0 auto; }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 0;
+      position: relative;
+    }
+
+    /* Last item spans full width when odd count */
+    .chapters-grid .chapter-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      max-width: 50%;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .chapter-item:hover {
+      border-color: var(--green);
+      box-shadow: 0 2px 16px rgba(0,168,107,0.10);
+    }
+
+    .chapter-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green-light);
+      border: 1.5px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .chapter-check svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--green);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .chapter-number {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 3px;
+    }
+
+    .chapter-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* Lock overlay on last 4 chapters */
+    .chapter-item.locked {
+      opacity: 0.72;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-item.locked::after {
+      content: '🔒';
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 13px;
+      opacity: 0.55;
+    }
+
+    .chapter-item.locked .chapter-check {
+      background: #F3F4F6;
+      border-color: var(--border);
+    }
+
+    .chapter-item.locked .chapter-check svg { stroke: var(--text-muted); }
+
+    .chapter-item.locked .chapter-title { color: var(--text-mid); }
+
+    /* Unlock callout below chapters */
+    .chapters-unlock {
+      margin-top: 28px;
+      background: linear-gradient(135deg, var(--green-light) 0%, #F0FBF5 100%);
+      border: 1.5px solid var(--green) + '40';
+      border-color: rgba(0,168,107,0.25);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .chapters-unlock-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .chapters-unlock-text span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-mid);
+      margin-top: 2px;
+    }
+
+    .chapters-unlock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .chapters-unlock-btn:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ── Value section ────────────────────────────────────────────────────── */
+    .value-section {
+      text-align: center;
+    }
+
+    .value-section .section-title { margin-bottom: 8px; }
+
+    .value-section .section-sub {
+      margin: 0 auto 48px;
+      max-width: 480px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+
+    .value-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .value-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px rgba(212,175,55,0.12);
+    }
+
+    .value-currency {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .value-strike {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: #F87171;
+    }
+
+    .value-offer {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .value-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .value-included {
+      font-size: 13px;
+      color: var(--text-mid);
+      font-weight: 500;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .value-included strong { color: var(--green-dark); font-weight: 700; }
+
+    /* ── CTA section ──────────────────────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+    }
+
+    .cta-title {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .cta-title span { color: var(--green); }
+
+    .cta-sub {
+      font-size: 16px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 460px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 20px 48px;
+      border-radius: 18px;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      box-shadow: 0 8px 32px rgba(0, 168, 107, 0.40);
+      letter-spacing: 0.2px;
+    }
+
+    .cta-btn:hover {
+      background: var(--green-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0, 168, 107, 0.50);
+    }
+
+    .cta-details {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .cta-details span {
+      display: inline-block;
+      margin: 0 6px;
+    }
+
+    .cta-details span::before {
+      content: '·';
+      margin-right: 12px;
+      opacity: 0.5;
+    }
+
+    .cta-details span:first-child::before { display: none; }
+
+    /* ── Quote strip ──────────────────────────────────────────────────────── */
+    .quote-strip {
+      background: linear-gradient(135deg, #0D2B1A 0%, #0F3D24 100%);
+      color: white;
+      text-align: center;
+      padding: 64px 20px;
+    }
+
+    .quote-strip blockquote {
+      font-size: clamp(17px, 3vw, 24px);
+      font-weight: 700;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .quote-strip blockquote em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .quote-strip cite {
+      display: block;
+      margin-top: 20px;
+      font-size: 13px;
+      font-style: normal;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────────────────── */
+    footer {
+      background: #0D1F14;
+      color: rgba(255,255,255,0.5);
+      padding: 32px 20px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy { font-size: 13px; }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── Responsive ───────────────────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .nav-hamburger { display: flex; align-items: center; justify-content: center; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 4px 0 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+        z-index: 101;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links li { list-style: none; }
+
+      .nav-links li a {
+        display: block;
+        padding: 14px 24px;
+        font-size: 15px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-mid);
+      }
+      .nav-links li:last-child a { border-bottom: none; }
+      .nav-links li a:hover { background: var(--bg-alt); color: var(--green); }
+
+      .hero { padding: 56px 20px 72px; }
+      .hero::after { display: none; }
+      .section { padding: 56px 20px; }
+      .chapters-grid { grid-template-columns: 1fr; }
+      .chapters-grid .chapter-item:last-child:nth-child(odd) {
+        grid-column: 1;
+        max-width: 100%;
+      }
+      .value-grid { grid-template-columns: 1fr; max-width: 280px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index-en.html" class="logo" aria-label="Owoda Labs — home">
+        <div class="logo-mark">
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="8" stroke="white" stroke-width="2" fill="none"/>
+            <circle cx="10" cy="10" r="3" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-name">Owoda Labs</div>
+          <div class="logo-sub">owodalabs.com</div>
+        </div>
+      </a>
+      <div class="nav-right">
+        <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+          ☰
+        </button>
+        <ul class="nav-links" id="nav-menu" role="list">
+          <li><a href="index-en.html">Home</a></li>
+          <li><a href="index-en.html#features">Features</a></li>
+          <li><a href="guide-en.html" class="active" style="color:var(--green);font-weight:700;">📘 Practical Guide</a></li>
+          <li><a href="index-en.html#contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch">
+          <a href="guide.html">FR</a>
+          <span class="lang-sep">|</span>
+          <span class="lang-active">EN</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-badge">
+      📘 Practical Guide · 7 chapters · 17 pages · Bonus included with Premium
+    </div>
+    <h1>Take back control<br /><span>of your money</span></h1>
+    <p class="hero-sub">
+      Owoda Premium unlocks the full app. As a bonus, the Practical Guide (in French): 7 chapters and exercises to change your relationship with money.
+    </p>
+    <p class="hero-offer">
+      The Practical Guide <strong>(in French)</strong> is included with your Owoda Premium subscription.
+    </p>
+    <a href="https://play.google.com/store/apps/details?id=com.owodalabs.owoda"
+       class="hero-cta"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Try Owoda Premium on Google Play">
+      📥&nbsp; Try Owoda Premium
+    </a>
+    <div class="hero-pricing">
+      <p class="hero-pricing-label">via Owoda Premium</p>
+      <p class="hero-pricing-amounts">2,990 CFA/year &nbsp;·&nbsp; €4.99/year &nbsp;·&nbsp; $4.99/year</p>
+      <p class="hero-pricing-sub">7-day free trial &nbsp;·&nbsp; Cancel anytime</p>
+    </div>
+  </section>
+
+  <!-- ── Chapter preview ─────────────────────────────────────────────────── -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="chapters-header">
+        <div class="section-label">Guide preview</div>
+        <h2 class="section-title">7 chapters to change everything</h2>
+        <p class="section-sub">
+          No empty theory. Real situations, concrete exercises,
+          tools you can use tonight. The guide is written in French.
+        </p>
+      </div>
+
+      <div class="chapters-grid">
+
+        <div class="chapter-item">
+          <div class="chapter-check">
+            <svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg>
+          </div>
+          <div>
+            <div class="chapter-number">Chapter 1</div>
+            <div class="chapter-title">Understanding why you buy things you don't need</div>
+          </div>
+        </div>
+
+        <div class="chapter-item">
+          <div class="chapter-check">
+            <svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg>
+          </div>
+          <div>
+            <div class="chapter-number">Chapter 2</div>
+            <div class="chapter-title">The 7 traps that drain your account every month</div>
+          </div>
+        </div>
+
+        <div class="chapter-item">
+          <div class="chapter-check">
+            <svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg>
+          </div>
+          <div>
+            <div class="chapter-number">Chapter 3</div>
+            <div class="chapter-title">Social pressure — how to say no without breaking relationships</div>
+          </div>
+        </div>
+
+        <div class="chapter-item">
+          <div class="chapter-check">
+            <svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg>
+          </div>
+          <div>
+            <div class="chapter-number">Chapter 4</div>
+            <div class="chapter-title">Family transfers — talking about it honestly</div>
+          </div>
+        </div>
+
+        <div class="chapter-item">
+          <div class="chapter-check">
+            <svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg>
+          </div>
+          <div>
+            <div class="chapter-number">Chapter 5</div>
+            <div class="chapter-title">The 100x rule — your financial compass</div>
+          </div>
+        </div>
+
+        <div class="chapter-item">
+          <div class="chapter-check">
+            <svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg>
+          </div>
+          <div>
+            <div class="chapter-number">Chapter 6</div>
+            <div class="chapter-title">Building savings on a small salary</div>
+          </div>
+        </div>
+
+        <div class="chapter-item">
+          <div class="chapter-check">
+            <svg viewBox="0 0 14 14"><polyline points="2,7 5.5,11 12,3"/></svg>
+          </div>
+          <div>
+            <div class="chapter-number">Chapter 7</div>
+            <div class="chapter-title">The 30-day action plan to change your habits</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Unlock nudge -->
+      <div class="chapters-unlock">
+        <div class="chapters-unlock-text">
+          The full Practical Guide (in French) is included with Premium.
+        </div>
+        <a href="https://play.google.com/store/apps/details?id=com.owodalabs.owoda"
+           class="chapters-unlock-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          Get Premium →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── What Owoda Premium unlocks ─────────────────────────────────────── -->
+  <section class="section value-section">
+    <div class="section-inner">
+      <div class="section-label" style="text-align:center;">Owoda Premium</div>
+      <h2 class="section-title" style="text-align:center;">
+        The full app. No limits.
+      </h2>
+      <p class="section-sub" style="margin:0 auto 28px;text-align:center;">
+        One subscription that unlocks every tool — and includes the Practical Guide (in French) as a gift.
+      </p>
+
+      <ul style="list-style:none;max-width:380px;margin:0 auto 20px;display:flex;flex-direction:column;gap:9px;">
+        <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> Unlimited history</li>
+        <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> Analytics dashboard</li>
+        <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> CSV export</li>
+        <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> Multiple profiles</li>
+        <li style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--gold-dark);"><span style="font-size:16px;">🎁</span> And as a bonus: the full Practical Guide (in French, 17 pages)</li>
+      </ul>
+
+      <p class="value-included">
+        <strong>Included in your Owoda Premium subscription</strong> —
+        all features + the guide (in French) as a gift.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Main CTA ─────────────────────────────────────────────────────────── -->
+  <section class="section section-alt cta-section">
+    <div class="section-inner">
+      <div class="section-label" style="text-align:center;">One action</div>
+      <h2 class="cta-title">
+        Go <span>Owoda Premium</span>.<br />The guide comes with it.
+      </h2>
+      <p class="cta-sub">
+        Calculate the true cost of every purchase in working time.
+        Understand why you spend. The app and the guide (in French), for a different financial life.
+      </p>
+      <a href="https://play.google.com/store/apps/details?id=com.owodalabs.owoda"
+         class="cta-btn"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Try Owoda Premium on Google Play">
+        🔓&nbsp; Try Owoda Premium
+      </a>
+      <p style="margin-top:16px;font-size:11px;color:var(--text-muted);line-height:1.7;max-width:460px;margin-left:auto;margin-right:auto;text-align:center;">
+        7-day free trial, then 2,990 CFA/year · €4.99/year · $4.99/year depending on your region.<br />
+        Automatic renewal, cancel anytime.<br />
+        The app is free to use.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Quote ────────────────────────────────────────────────────────────── -->
+  <div class="quote-strip">
+    <blockquote>
+      "Before you buy, know what it truly costs.<br />
+      Not in money. <em>In time from your life.</em>"
+    </blockquote>
+    <cite>— Owoda</cite>
+  </div>
+
+  <!-- ── Footer ───────────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Owoda Labs</span>
+      <ul class="footer-links">
+        <li><a href="privacy-en.html">Privacy Policy</a></li>
+        <li><a href="terms-en.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn   = document.querySelector('.nav-hamburger');
+      var menu  = document.getElementById('nav-menu');
+
+      function closeMenu() {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '☰';
+      }
+
+      btn.addEventListener('click', function () {
+        var isOpen = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.textContent = isOpen ? '✕' : '☰';
+      });
+
+      // Close on any nav link tap
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Close on outside tap
+      document.addEventListener('click', function (e) {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

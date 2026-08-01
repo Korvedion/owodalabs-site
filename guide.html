@@ -126,6 +126,31 @@
     }
     .nav-hamburger:hover { background: var(--bg-alt); color: var(--green); }
 
+    /* ── Language switcher ────────────────────────────────────────────────── */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .lang-switch a {
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+
+    .lang-switch a:hover { color: var(--green); }
+    .lang-sep { color: var(--border); font-weight: 400; }
+    .lang-active { color: var(--green); }
+
     .nav-links a.active {
       color: var(--green);
       font-weight: 700;
@@ -715,15 +740,22 @@
           <div class="logo-sub">owodalabs.com</div>
         </div>
       </a>
-      <button class="nav-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
-        ☰
-      </button>
-      <ul class="nav-links" id="nav-menu" role="list">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="index.html#features">Fonctionnalités</a></li>
-        <li><a href="guide.html" class="active" style="color:var(--green);font-weight:700;">📘 Guide Pratique</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
+      <div class="nav-right">
+        <button class="nav-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+          ☰
+        </button>
+        <ul class="nav-links" id="nav-menu" role="list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="index.html#features">Fonctionnalités</a></li>
+          <li><a href="guide.html" class="active" style="color:var(--green);font-weight:700;">📘 Guide Pratique</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch">
+          <span class="lang-active">FR</span>
+          <span class="lang-sep">|</span>
+          <a href="guide-en.html">EN</a>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -867,7 +899,6 @@
 
       <ul style="list-style:none;max-width:380px;margin:0 auto 20px;display:flex;flex-direction:column;gap:9px;">
         <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> Historique illimité</li>
-        <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> Widget écran d'accueil</li>
         <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> Tableau de bord analytique</li>
         <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> Export CSV</li>
         <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);"><span style="color:var(--green);font-weight:700;">✓</span> Profils multiples</li>
