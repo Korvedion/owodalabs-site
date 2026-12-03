@@ -60,12 +60,14 @@
       align-items: center;
       justify-content: space-between;
     }
-    .logo-link {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--owoda-terre-cuite);
-      display: flex; align-items: center; gap: 8px;letter-spacing: 0.5px;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      text-decoration: none;
     }
+    .logo:hover { text-decoration: none; }
     .nav-back {
       font-size: 13px;
       color: var(--owoda-texte-moyen);
@@ -167,7 +169,7 @@
 
   <nav>
     <div class="nav-inner">
-      <a href="index.html" class="logo-link"><svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><path d="M100 0C155.228 0 200 44.7715 200 100C200 155.228 155.228 200 100 200C44.7715 200 0 155.228 0 100C0 44.7715 44.7715 0 100 0ZM128.667 46C102.526 46 81.3332 67.1917 81.333 93.333C81.333 119.474 102.526 140.667 128.667 140.667C154.808 140.667 176 119.474 176 93.333C176 67.1918 154.808 46.0002 128.667 46Z" fill="#93401F"/></svg>Owoda<sup style="font-size:0.55em;line-height:0;vertical-align:super;">®</sup> Labs</a>
+      <a href="index.html" class="logo" aria-label="Owoda Labs · accueil"><svg width="28" height="28" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><path d="M100 0C155.228 0 200 44.7715 200 100C200 155.228 155.228 200 100 200C44.7715 200 0 155.228 0 100C0 44.7715 44.7715 0 100 0ZM128.667 46C102.526 46 81.3332 67.1917 81.333 93.333C81.333 119.474 102.526 140.667 128.667 140.667C154.808 140.667 176 119.474 176 93.333C176 67.1918 154.808 46.0002 128.667 46Z" fill="#93401F"/></svg><span style="font-size:16px;font-weight:600;color:#93401F;">Owoda<sup style="font-size:0.55em;line-height:0;vertical-align:super;">®</sup> Labs</span></a>
       <a href="index.html" class="nav-back">← Retour à l'accueil</a>
     </div>
   </nav>
